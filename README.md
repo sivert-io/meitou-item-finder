@@ -1,0 +1,92 @@
+![Meitou Item Finder](images/banner.jpg)
+
+# Meitou Item Finder
+
+Press G and type a name. Every chest, machine and person that has the item lights up.
+
+| | |
+|---|---|
+| **Tested on** | Meitou 0.39.0 and 0.45.0 |
+| **License** | [PolyForm Noncommercial 1.0.0](LICENSE.md) |
+
+An unofficial community mod for [Meitou](https://github.com/VlcekM/MeitouClient), the open-source Kenshi client. The Meitou team didn't make it and doesn't endorse it.
+
+## Install
+
+The Steam Workshop page isn't up yet, so for now you get it here.
+
+1. Download **ItemFinder.zip** from the [latest release](https://github.com/sivert-io/meitou-item-finder/releases/latest).
+2. Unzip it into Kenshi's `mods` folder, so you get `Kenshi\mods\ItemFinder\ItemFinder.dll`. With Steam that's usually `C:\Program Files (x86)\Steam\steamapps\common\Kenshi\mods`.
+3. Enable **ItemFinder** in the Meitou launcher's mod list.
+4. Start with **Play** and load your save. **Continue** loads the mods the save was made with, so a newly enabled mod won't load.
+
+To update, close the game and unzip the new release over the old folder. The game locks the mod while it runs.
+
+<details>
+<summary><b>Build from source</b></summary>
+
+Needs the .NET 11 SDK. Run `.\build.ps1`. It builds the mod and copies it to Kenshi's `mods\ItemFinder`. Set `KENSHI_PATH` or pass `-KenshiPath` if Kenshi isn't in Steam's default folder.
+
+</details>
+
+## How to use it
+
+**1. Open the window.** Press **G**, or click **Find** above the Command Dock in the bottom right. If you have Work Manager too, both are in the **Mods** menu there.
+
+![Find an item in the Mods menu, next to Work Manager](images/if_1_menu.jpg)
+
+**2. Type a name.** The list gets shorter as you type. Next to the name you see how many you have, and in how many places.
+
+![84 building materials in 6 places, found with a typo](images/if_2_search.jpg)
+
+**3. Click to go there.** The camera goes to the nearest place that has it. Click again for the next one, or pick a place yourself under **Where**.
+
+![Two of them were in somebody's inventory](images/if_3_person.jpg)
+
+**4. Look for the outline.** Whatever holds it is outlined in yellow, with the amount above it.
+
+![The storage with building materials is outlined in yellow](images/if_4_found.jpg)
+
+You can change the key in the game's controls.
+
+## Good to know
+
+- It doesn't look in shops or in other people's things.
+- People and things on the ground get a label, but no outline.
+- The list updates about twice a second while the window is open. When it's closed, the mod does nothing.
+- It needs the Meitou interface, not the classic one.
+- It saves nothing, so you can remove it whenever you like.
+
+## Something not working?
+
+- Check that the mod is on in the launcher, and that you started with **Play**.
+- G does nothing? Something else may already use the key. Click **Find** instead, or look in the **Mods** menu.
+- Still stuck? [Open an issue](https://github.com/sivert-io/meitou-item-finder/issues) with your Meitou version and what you see. A screenshot helps a lot.
+
+<details>
+<summary><b>Releasing (for maintainers)</b></summary>
+
+- **GitHub:** push a tag like `v0.2.0`. GitHub Actions builds the mod and attaches the zip to a release.
+- **Steam Workshop:** run `.\publish.ps1 -User <steam name> -Note "What changed"`. It needs [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD) and asks you to sign in. The first run creates a private item and saves its id in `workshop/id.txt` (commit it). Add `-Public` to make it public. An optional `workshop/preview.png` (under 1 MB) becomes the Workshop picture.
+
+</details>
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md). Free to use, share and change for anything noncommercial. Commercial use isn't allowed.
+
+## My other mods
+
+Each mod works on its own. [Get them all in one collection.](https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187)
+
+[![Meitou Work Manager](https://raw.githubusercontent.com/sivert-io/meitou-work-manager/main/images/banner.jpg)](https://github.com/sivert-io/meitou-work-manager)
+
+**[Meitou Work Manager](https://github.com/sivert-io/meitou-work-manager)**: Puts everyone in your base on the job they're best at.
+
+[![Meitou Alt Overview](https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/banner.jpg)](https://github.com/sivert-io/meitou-alt-overview)
+
+**[Meitou Alt Overview](https://github.com/sivert-io/meitou-alt-overview)**: Hold Alt to see what every farm and machine is doing.
+
+[![Meitou Recruit](https://raw.githubusercontent.com/sivert-io/meitou-recruit/main/images/banner.jpg)](https://github.com/sivert-io/meitou-recruit)
+
+**[Meitou Recruit](https://github.com/sivert-io/meitou-recruit)**: Pay people to join, or turn your prisoners into recruits.

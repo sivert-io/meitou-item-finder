@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ItemFinder</AssemblyName>
+    <!-- The search box is the game's own, which mods only reach this way -->
+    <MeitouPublicized>true</MeitouPublicized>
+    <RootNamespace>ItemFinder</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Match the installed game's version -->
+    <PackageReference Include="Meitou.References" Version="0.39.0" />
+  </ItemGroup>
+</Project>

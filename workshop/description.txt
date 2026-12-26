@@ -1,0 +1,84 @@
+[h1]Item Finder[/h1]
+Press G and type a name. Every chest, machine and person that has the item lights up.
+
+[b]Needs [url=https://github.com/VlcekM/MeitouClient]Meitou[/url][/b], the open-source Kenshi client. Tested on Meitou 0.39.0 and 0.45.0.
+
+[hr][/hr]
+
+[h2]Install[/h2]
+[olist]
+[*]Get [url=https://github.com/VlcekM/MeitouClient]Meitou[/url] if you don't have it. This mod does nothing in normal Kenshi.
+[*]Subscribe here.
+[*]Turn on [b]ItemFinder[/b] in the Meitou launcher's mod list.
+[*]Start with [b]Play[/b] and load your save. Don't use Continue the first time: it loads the mods your save was made with, so this one won't be on.
+[/olist]
+
+[hr][/hr]
+
+[h2]Features[/h2]
+[list]
+[*][b]Finds everything you own.[/b] Containers, machines, your people, your pack animals, and what's lying on the ground nearby.
+[*][b]Typos are fine.[/b] "buildng mat" still finds building materials.
+[*][b]Shows it in the world.[/b] Containers and machines get a yellow outline and a label with the amount.
+[*][b]Takes you there.[/b] Click an item and the camera goes to it. Click again for the next place.
+[/list]
+
+[hr][/hr]
+
+[h2]How to use it[/h2]
+[h3]1. Open the window[/h3]
+Press [b]G[/b], or click [b]Find[/b] above the Command Dock in the bottom right. If you have Work Manager too, both are in the [b]Mods[/b] menu there.
+[img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/if_1_menu.jpg[/img]
+
+[h3]2. Type a name[/h3]
+The list gets shorter as you type. Next to the name you see how many you have, and in how many places.
+[img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/if_2_search.jpg[/img]
+
+[h3]3. Click to go there[/h3]
+The camera goes to the nearest place that has it. Click again for the next one, or pick a place yourself under [b]Where[/b].
+[img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/if_3_person.jpg[/img]
+
+[h3]4. Look for the outline[/h3]
+Whatever holds it is outlined in yellow, with the amount above it.
+[img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/if_4_found.jpg[/img]
+
+You can change the key in the game's controls.
+
+[hr][/hr]
+
+[h2]Good to know[/h2]
+[list]
+[*]It doesn't look in shops or in other people's things.
+[*]People and things on the ground get a label, but no outline.
+[*]The list updates about twice a second while the window is open. When it's closed, the mod does nothing.
+[*]It needs the Meitou interface, not the classic one.
+[*]It saves nothing, so you can remove it whenever you like.
+[/list]
+
+[hr][/hr]
+
+[h2]Something not working?[/h2]
+[list]
+[*]Check that the mod is on in the launcher, and that you started with Play.
+[*]G does nothing? Something else may already use the key. Click [b]Find[/b] instead, or look in the [b]Mods[/b] menu.
+[*]Still stuck? Leave a comment with your Meitou version and what you see. A screenshot helps a lot. You can also [url=https://github.com/sivert-io/meitou-item-finder/issues]report it on GitHub[/url].
+[/list]
+
+[hr][/hr]
+
+[h2]My other mods[/h2]
+Each mod works on its own. [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187]Get them all in one collection.[/url]
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914578][img]https://raw.githubusercontent.com/sivert-io/meitou-work-manager/main/images/banner.jpg[/img][/url]
+[b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914578]Meitou Work Manager[/url][/b]: Puts everyone in your base on the job they're best at.
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914152][img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/banner.jpg[/img][/url]
+[b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914152]Meitou Alt Overview[/url][/b]: Hold Alt to see what every farm and machine is doing.
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914666][img]https://raw.githubusercontent.com/sivert-io/meitou-recruit/main/images/banner.jpg[/img][/url]
+[b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914666]Meitou Recruit[/url][/b]: Pay people to join, or turn your prisoners into recruits.
+
+[hr][/hr]
+
+Full guide and source: [url=https://github.com/sivert-io/meitou-item-finder]github.com/sivert-io/meitou-item-finder[/url]
+Unofficial. The Meitou team didn't make it and doesn't endorse it.
