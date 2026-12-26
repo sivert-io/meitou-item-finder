@@ -26,7 +26,7 @@ sealed class IndexSystem(PopulationSystem? population, string folder) : ITickSys
     internal static volatile ItemIndex Published = ItemIndex.Empty;
 
     readonly Dictionary<string, (string Name, string Lower, string[] Words)> _names = new(StringComparer.Ordinal);
-    readonly Dictionary<string, Building> _items = new(StringComparer.Ordinal);
+    readonly Dictionary<string, Building> _items = new(StringComparer.OrdinalIgnoreCase);
     long _next;
 
     // An item while the list is being made. Slot: where the place being read is in Places, so its stacks add up

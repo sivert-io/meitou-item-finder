@@ -39,8 +39,12 @@ static class Search
             if (score > 0) found.Add((entry, score));
         }
         found.Sort((a, b) => b.Score != a.Score ? b.Score.CompareTo(a.Score) : string.CompareOrdinal(a.Entry.Name, b.Entry.Name));
+        // Loose matches only count when nothing better turned up, or "water" would list every wanted poster
+        if (found.Count > 0 && found[0].Score > Loose) found.RemoveAll(f => f.Score <= Loose);
         return found.ConvertAll(f => f.Entry);
     }
+
+    const float Loose = 10;     // the most a name gets for only having the letters in the right order
 
     public static string[] Words(string text) =>
         text.ToLowerInvariant().Split([' ', '-', '\'', '(', ')', '[', ']', ',', '.', ':', '/'], StringSplitOptions.RemoveEmptyEntries);
@@ -57,7 +61,7 @@ static class Search
             {
                 // Letters in the right order, like "bldmat" for Building Materials
                 if (asked.Length > 1 || word.Length < 3 || !InOrder(word, entry.Lower)) return 0;
-                best = 10;
+                best = Loose;
             }
             sum += best;
         }
