@@ -78,8 +78,7 @@ static class FinderWindow
         Rows(c, "items", new UiRect(x, y, w, listH), rowH, gap, finder.Results.Count, (i, row) =>
         {
             var entry = finder.Results[i];
-            string at = finder.At(entry), places = at.Length > 0 ? at : entry.Places.Count == 1 ? "1 place" : $"{entry.Places.Count} places";
-            if (c.Button("item" + i, row, $"{entry.Name}  x{entry.Total}  ({places})", selected: entry.Name == chosen?.Name,
+            if (c.Button("item" + i, row, $"{entry.Name} ({entry.Total})", selected: entry.Name == chosen?.Name,
                 tooltip: entry.Places.Count == 1 ? "Click to go there" : "Click to go there, click again for the next place")) finder.Pick(entry);
         });
         if (chosen is null) return;

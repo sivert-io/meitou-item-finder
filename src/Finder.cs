@@ -92,9 +92,6 @@ sealed class Finder(ModContext context) : IUiExtension
     static (PlaceKind, string, CharacterId, Vector3) Key(Place p) =>
         (p.Kind, p.Id, p.Who, p.Kind == PlaceKind.Ground ? p.Position : default);
 
-    // Which stop of how many the camera is at, for the row's text
-    public string At(Entry entry) => _picked == entry.Name && Stop >= 0 && _tour.Count > 1 ? $"{Stop + 1} of {_tour.Count}" : "";
-
     void Forget()
     {
         _picked = null;
@@ -169,7 +166,7 @@ sealed class Finder(ModContext context) : IUiExtension
             var at = place.Position;
             if (place.Kind == PlaceKind.Person && _people.TryGetValue(place.Who, out var moved)) at = Vector3.Lerp(moved.Before, moved.Now, frame.Alpha);
             float up = place.Kind == PlaceKind.Ground ? 5 : 25;
-            if (frame.Project(at + new Vector3(0, up, 0)) is { } spot) labels.Add(new Label(spot, place.Name, $"{chosen.Name} x{place.Count}", Vector3.DistanceSquared(at, Camera)));
+            if (frame.Project(at + new Vector3(0, up, 0)) is { } spot) labels.Add(new Label(spot, place.Name, $"{place.Count}", Vector3.DistanceSquared(at, Camera)));
         }
         labels.Sort((a, b) => b.Distance.CompareTo(a.Distance));    // the nearest on top
         _labels = labels;

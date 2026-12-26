@@ -35,9 +35,9 @@ Needs the .NET 11 SDK. Run `.\build.ps1`. It builds the mod and copies it to Ken
 
 ![Find an item in the Mods menu, next to Work Manager](images/if_1_menu.jpg)
 
-**2. Type a name.** The list gets shorter as you type. Next to the name you see how many you have, and in how many places.
+**2. Type a name.** The list gets shorter as you type. The number after the name is how many you have.
 
-![84 building materials in 6 places, found with a typo](images/if_2_search.jpg)
+![84 building materials, found with a typo](images/if_2_search.jpg)
 
 **3. Click to go there.** The camera goes to the nearest place that has it. Click again for the next one, or pick a place yourself under **Where**.
 

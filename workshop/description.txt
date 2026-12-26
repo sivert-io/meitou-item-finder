@@ -31,7 +31,7 @@ Press [b]G[/b], or click [b]Find[/b] above the Command Dock in the bottom right.
 [img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/if_1_menu.jpg[/img]
 
 [h3]2. Type a name[/h3]
-The list gets shorter as you type. Next to the name you see how many you have, and in how many places.
+The list gets shorter as you type. The number after the name is how many you have.
 [img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/if_2_search.jpg[/img]
 
 [h3]3. Click to go there[/h3]
