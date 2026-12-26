@@ -1,7 +1,7 @@
 [h1]Item Finder[/h1]
 Press G and type a name. Every chest, machine and person that has the item lights up.
 
-[b]Needs [url=https://github.com/VlcekM/MeitouClient]Meitou[/url][/b], the open-source Kenshi client. Tested on Meitou 0.39.0 and 0.45.0.
+[b]Needs [url=https://github.com/VlcekM/MeitouClient]Meitou[/url][/b], the open-source Kenshi client. Tested on Meitou 0.39.0, 0.45.0 and 0.51.0.
 
 [hr][/hr]
 
