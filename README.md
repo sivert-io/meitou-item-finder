@@ -91,3 +91,15 @@ Each mod works on its own. [Get them all in one collection.](https://steamcommun
 [![Meitou Recruit](https://raw.githubusercontent.com/sivert-io/meitou-recruit/main/images/banner.jpg)](https://github.com/sivert-io/meitou-recruit)
 
 **[Meitou Recruit](https://github.com/sivert-io/meitou-recruit)**: Pay people to join, or turn your prisoners into recruits.
+
+[![Meitou Alarm Bell](https://raw.githubusercontent.com/sivert-io/meitou-alarm-bell/main/images/banner.jpg)](https://github.com/sivert-io/meitou-alarm-bell)
+
+**[Meitou Alarm Bell](https://github.com/sivert-io/meitou-alarm-bell)**: Ring a bell when raiders come. Fighters take their posts, everyone else hides.
+
+[![Meitou Raid Warning](https://raw.githubusercontent.com/sivert-io/meitou-raid-warning/main/images/banner.jpg)](https://github.com/sivert-io/meitou-raid-warning)
+
+**[Meitou Raid Warning](https://github.com/sivert-io/meitou-raid-warning)**: See who's coming to your base, how many they are and when they get there.
+
+[![Meitou Outfitter](https://raw.githubusercontent.com/sivert-io/meitou-outfitter/main/images/banner.jpg)](https://github.com/sivert-io/meitou-outfitter)
+
+**[Meitou Outfitter](https://github.com/sivert-io/meitou-outfitter)**: One click, and everyone puts on the best gear you own.
