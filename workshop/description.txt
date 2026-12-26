@@ -80,5 +80,6 @@ Each mod works on its own. [url=https://steamcommunity.com/sharedfiles/filedetai
 
 [hr][/hr]
 
-Full guide and source: [url=https://github.com/sivert-io/meitou-item-finder]github.com/sivert-io/meitou-item-finder[/url]
+Guide with pictures and clips: [url=https://mods.sivert.io/item-finder]mods.sivert.io/item-finder[/url]
+Source: [url=https://github.com/sivert-io/meitou-item-finder]github.com/sivert-io/meitou-item-finder[/url]
 Unofficial. The Meitou team didn't make it and doesn't endorse it.
