@@ -10,4 +10,4 @@ if ($LASTEXITCODE -ne 0) { Write-Host "Build failed" -ForegroundColor Red; exit 
 $target = Join-Path $KenshiPath "mods\ItemFinder"
 New-Item -ItemType Directory -Force $target | Out-Null
 Copy-Item "src\bin\Release\net11.0\ItemFinder.dll", "mod\meitou.json", "mod\ItemFinder.mod" $target -Force
-Write-Host "Installed to $target. Enable ItemFinder in the launcher's mod list, then press Play (not Continue)." -ForegroundColor Green
+Write-Host "Installed to $target. Enable ItemFinder in the launcher's mod list, then click Main menu (not Continue)." -ForegroundColor Green

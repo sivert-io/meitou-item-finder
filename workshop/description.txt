@@ -10,8 +10,9 @@ Press G and type a name. Every chest, machine and person that has the item light
 [*]Get [url=https://github.com/VlcekM/MeitouClient]Meitou[/url] if you don't have it. This mod does nothing in normal Kenshi.
 [*]Subscribe here.
 [*]Turn on [b]ItemFinder[/b] in the Meitou launcher's mod list.
-[*]Start with [b]Play[/b] and load your save. Don't use Continue the first time: it loads the mods your save was made with, so this one won't be on.
+[*]Click [b]Main menu[/b] in the launcher and load your save from there. Don't use Continue the first time: it loads the mods your save was made with, so this one won't be on.
 [/olist]
+[img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/launcher.jpg[/img]
 
 [hr][/hr]
 
@@ -59,7 +60,7 @@ You can change the key in the game's controls.
 
 [h2]Something not working?[/h2]
 [list]
-[*]Check that the mod is on in the launcher, and that you started with Play.
+[*]Check that the mod is on in the launcher, and that you started with [b]Main menu[/b], not Continue.
 [*]G does nothing? Something else may already use the key. Click [b]Find[/b] instead, or look in the [b]Mods[/b] menu.
 [*]Still stuck? Leave a comment with your Meitou version and what you see. A screenshot helps a lot. You can also [url=https://github.com/sivert-io/meitou-item-finder/issues]report it on GitHub[/url].
 [/list]
