@@ -18,7 +18,7 @@ static class FinderWindow
     // The canvas mods get has no text box, so this uses the game's own search box behind it
     static readonly FieldInfo? Behind = typeof(ModKitCanvasAdapter).GetField("<canvas>P", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
     static KitInput? _input;
-    static bool _noBox;
+    static bool _noBox, _broken;
 
     static Entry? _sortedFor;
     static Vector3 _sortedAt;
@@ -26,7 +26,9 @@ static class FinderWindow
 
     public static void Register(ModContext context, Finder finder)
     {
-        context.MeitouUi.AddPanel("mod:" + context.Id + ":" + Id, new MeitouPanelOptions("Find an item", Width, Height), (_, canvas, rect) => Draw(context, finder, canvas, rect));
+        // OpenWindow finds the window under its plain name since Meitou 0.47, and under the long one before that. Only one of the two ever opens
+        foreach (string name in new[] { Id, "mod:" + context.Id + ":" + Id })
+            context.MeitouUi.AddPanel(name, new MeitouPanelOptions("Find an item", Width, Height), (_, canvas, rect) => DrawSafely(context, finder, canvas, rect));
         ModMenu.Add(context, "find", 12, quick: false, (canvas, rect, menu) =>
         {
             bool pressed = canvas.Button("find-pill", rect, menu ? "Find an item" : "Find", selected: context.Interface.IsWindowOpen(Id),
@@ -41,6 +43,30 @@ static class FinderWindow
     {
         if (_input is { } input && input.EditingId == Box) input.CancelEdit();
         (_input, _sortedFor, _sorted) = (null, null, []);
+    }
+
+    // Opening the window again tries again
+    public static void TryAgain() => _broken = false;
+
+    // The game keeps a window shut for good once drawing it fails, so a failure stays in here: it goes in the log and the window says so
+    static void DrawSafely(ModContext context, Finder finder, IMeitouCanvas c, UiRect r)
+    {
+        if (!_broken)
+        {
+            try
+            {
+                Draw(context, finder, c, r);
+                return;
+            }
+            catch (Exception e)
+            {
+                _broken = true;
+                context.LogError("The window failed: " + e);
+            }
+        }
+        float s = c.Scale;
+        c.Text("Something went wrong. Close this and open it again.", r.X + 10 * s, r.Y + 30 * s, 12, c.Tokens.BadBright);
+        c.Text("If it keeps happening, send me Meitou's log.txt.", r.X + 10 * s, r.Y + 50 * s, 12, c.Tokens.GreyedBright);
     }
 
     static void Draw(ModContext context, Finder finder, IMeitouCanvas c, UiRect r)
@@ -106,13 +132,16 @@ static class FinderWindow
     {
         float content = count * (rowH + gap) + gap;
         float offset = c.BeginScrollWell(id, well, content);
-        int first = Math.Max(0, (int)(offset / (rowH + gap))), last = Math.Min(count - 1, (int)((offset + well.Height) / (rowH + gap)) + 1);
-        for (int i = first; i <= last; i++)
+        try
         {
-            float y = well.Y + gap + i * (rowH + gap) - offset;
-            if (y >= well.Y - 1 && y + rowH <= well.Y + well.Height + 1) draw(i, new UiRect(well.X + gap, y, well.Width - 20 * c.Scale, rowH));
+            int first = Math.Max(0, (int)(offset / (rowH + gap))), last = Math.Min(count - 1, (int)((offset + well.Height) / (rowH + gap)) + 1);
+            for (int i = first; i <= last; i++)
+            {
+                float y = well.Y + gap + i * (rowH + gap) - offset;
+                if (y >= well.Y - 1 && y + rowH <= well.Y + well.Height + 1) draw(i, new UiRect(well.X + gap, y, well.Width - 20 * c.Scale, rowH));
+            }
         }
-        c.EndScrollWell();
+        finally { c.EndScrollWell(); }
         ScrollBar(c, well, content, offset);
     }
 

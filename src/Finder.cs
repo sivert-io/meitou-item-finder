@@ -58,6 +58,7 @@ sealed class Finder(ModContext context) : IUiExtension
         else if (context.Interface.OpenWindow(FinderWindow.Id))
         {
             FocusBox = true;
+            FinderWindow.TryAgain();
             IndexSystem.Wanted = true;
             Ask();
         }
@@ -116,13 +117,18 @@ sealed class Finder(ModContext context) : IUiExtension
         registration.Contribute(UiSlots.Overlay, Build);
     }
 
+    // Only the classic interface can't show the window. Versions before 0.51 don't say which one is on
+    string WhyNot() => typeof(MeitouUiApi).GetProperty("Active")?.GetValue(context.MeitouUi) is false
+        ? "Item Finder only works with the Meitou interface, not the classic one."
+        : "Item Finder can't open its window. Meitou's log.txt says why.";
+
     public void Frame(ModFrame frame)
     {
         bool open = context.Interface.IsWindowOpen(FinderWindow.Id);
         if (_noWindow)
         {
             _noWindow = false;
-            frame.Notify("Item Finder only works with the Meitou interface, not the classic one.", error: true);
+            frame.Notify(WhyNot(), error: true);
         }
         if (open != _open)
         {
