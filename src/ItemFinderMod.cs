@@ -10,6 +10,7 @@ public sealed class ItemFinderMod : IMod
 {
     public void Initialize(ModContext context)
     {
+        Look.Warm();
         context.RegisterCommand("itemfinder.refresh", new RefreshCodec());
         context.AddSystem("itemfinder", build => new IndexSystem(build.Find<PopulationSystem>(), context.Folder), SystemAnchor.End);
         var finder = new Finder(context);

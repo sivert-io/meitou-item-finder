@@ -92,69 +92,52 @@ static class FinderWindow
 
         if (finder.Results.Count == 0)
         {
-            c.Text(finder.Query.Length > 0 ? "You don't have anything like that." : "Nothing here yet.", x, y, 12, t.GreyedBright);
+            c.Text(finder.Query.Length > 0 ? Look.Fit(c, $"You don't have \"{finder.Query}\".", w, 13) : "You don't have anything yet.", x, y + 4 * s, 13, t.PaperLight);
+            c.Text(finder.Query.Length > 0 ? "Try fewer letters, or only one of the words." : "What's in your chests and on your people shows up here.", x, y + 24 * s, 12, t.GreyedBright);
             return;
         }
 
         var chosen = finder.Chosen;
-        float bottom = r.Y + r.Height - pad, rowH = 26 * s, gap = 4 * s, headH = 20 * s, listH = bottom - y - headH;
-        if (chosen is not null) listH = (listH - headH - gap) * 0.62f;
-        c.Text(finder.Query.Length == 0 ? "Everything you have" : "Items", x, y, 12, t.BrassLight, true);
+        float bottom = r.Y + r.Height - pad, rowH = 27 * s, headH = 19 * s, between = 14 * s, listH = bottom - y - headH;
+        if (chosen is not null) listH = (listH - headH - between) * 0.6f;
+        Look.Heading(c, finder.Query.Length == 0 ? "Everything you have" : "Found", x, y);
+        Look.Right(c, finder.Results.Count == 1 ? "1 kind" : $"{finder.Results.Count} kinds", x + w, y, 11, t.GreyedBright);
         y += headH;
-        Rows(c, "items", new UiRect(x, y, w, listH), rowH, gap, finder.Results.Count, (i, row) =>
+        Look.List(c, "items", new UiRect(x, y, w, listH), finder.Results.Count, rowH, (i, row) =>
         {
             var entry = finder.Results[i];
-            if (c.Button("item" + i, row, $"{entry.Name} ({entry.Total})", selected: entry.Name == chosen?.Name,
-                tooltip: entry.Places.Count == 1 ? "Click to go there" : "Click to go there, click again for the next place")) finder.Pick(entry);
+            bool on = entry.Name == chosen?.Name;
+            if (Look.Row(c, "item" + i, row, on, entry.Places.Count == 1 ? "Click to go there" : "Click to go there, click again for the next place")) finder.Pick(entry);
+            Line(c, row, entry.Name, entry.Total, on);
         });
         if (chosen is null) return;
-        y += listH + gap;
+        y += listH + between;
 
-        c.Text("Where", x, y, 12, t.BrassLight, true);
+        Look.Heading(c, "Where it is, nearest first", x, y);
         y += headH;
         var sorted = Nearest(chosen, finder.Camera);
-        Rows(c, "places", new UiRect(x, y, w, bottom - y), rowH, gap, sorted.Count, (i, row) =>
+        Look.List(c, "places", new UiRect(x, y, w, bottom - y), sorted.Count, rowH, (i, row) =>
         {
             var place = sorted[i];
-            if (c.Button("place" + i, row, $"{place.Count} in {Where(place)}", tooltip: "Click to go there")) finder.GoTo = place;
+            if (Look.Row(c, "place" + i, row, false, "Click to go there")) finder.GoTo = place;
+            Line(c, row, Where(place), place.Count, false);
         });
+    }
+
+    // The name on the left and how many on the right, so both can be read straight down
+    static void Line(IMeitouCanvas c, UiRect row, string name, int count, bool on)
+    {
+        float s = c.Scale, ty = row.Y + (row.Height - 14 * s) / 2;
+        float wide = Look.Right(c, count.ToString("N0"), row.X + row.Width - 10 * s, ty, 13, c.Tokens.BrassLight);
+        c.Text(Look.Fit(c, name, row.Width - wide - 32 * s, 13), row.X + 10 * s, ty, 13, on ? c.Tokens.PaperLight : c.Tokens.Main);
     }
 
     static string Where(Place place) => place.Kind switch
     {
         PlaceKind.Person => place.Name + "'s inventory",
-        PlaceKind.Ground => "a pile on the ground",
+        PlaceKind.Ground => "On the ground",
         _ => place.Name,
     };
-
-    // Only the rows in view are drawn, so a long list costs no more than a short one
-    static void Rows(IMeitouCanvas c, string id, UiRect well, float rowH, float gap, int count, Action<int, UiRect> draw)
-    {
-        float content = count * (rowH + gap) + gap;
-        float offset = c.BeginScrollWell(id, well, content);
-        try
-        {
-            int first = Math.Max(0, (int)(offset / (rowH + gap))), last = Math.Min(count - 1, (int)((offset + well.Height) / (rowH + gap)) + 1);
-            for (int i = first; i <= last; i++)
-            {
-                float y = well.Y + gap + i * (rowH + gap) - offset;
-                if (y >= well.Y - 1 && y + rowH <= well.Y + well.Height + 1) draw(i, new UiRect(well.X + gap, y, well.Width - 20 * c.Scale, rowH));
-            }
-        }
-        finally { c.EndScrollWell(); }
-        ScrollBar(c, well, content, offset);
-    }
-
-    // The scroll well takes the wheel and a drag on its right edge but draws no bar, so this draws one where the game takes the drag
-    static void ScrollBar(IMeitouCanvas c, UiRect well, float content, float offset)
-    {
-        float most = content - well.Height;
-        if (most <= 1) return;
-        float s = c.Scale, track = MathF.Max(16, well.Height - 8), thumb = Math.Clamp(track * well.Height / content, MathF.Min(track, 20), track);
-        float x = well.X + well.Width - 9 * s;
-        c.Well(new UiRect(x, well.Y + 4, 6 * s, track), 3 * s);
-        c.PaperCard(new UiRect(x, well.Y + 4 + offset / most * (track - thumb), 6 * s, thumb), 3 * s);
-    }
 
     // Sorted again when the item changes or the camera has moved a good bit, not every frame
     static List<Place> Nearest(Entry entry, Vector3 camera)
