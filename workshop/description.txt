@@ -36,7 +36,7 @@ The list gets shorter as you type. The number after the name is how many you hav
 [img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/if_2_search.jpg[/img]
 
 [h3]3. Click to go there[/h3]
-The camera goes to the nearest place that has it. Click again for the next one, or pick a place yourself under [b]Where[/b].
+The camera goes to the nearest place that has it. Click again for the next one, or pick a place yourself under [b]Where it is[/b].
 [img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/if_3_person.jpg[/img]
 
 [h3]4. Look for the outline[/h3]

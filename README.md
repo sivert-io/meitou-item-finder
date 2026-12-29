@@ -50,7 +50,7 @@ Needs the .NET 11 SDK. Run `.\build.ps1`. It builds the mod and copies it to Ken
 
 ![84 building materials, found with a typo](images/if_2_search.jpg)
 
-**3. Click to go there.** The camera goes to the nearest place that has it. Click again for the next one, or pick a place yourself under **Where**.
+**3. Click to go there.** The camera goes to the nearest place that has it. Click again for the next one, or pick a place yourself under **Where it is**.
 
 ![Two of them were in somebody's inventory](images/if_3_person.jpg)
 
