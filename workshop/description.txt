@@ -3,77 +3,46 @@ Press G and type a name. Every chest, machine and person that has the item light
 
 [b]Needs [url=https://github.com/VlcekM/MeitouClient]Meitou[/url][/b], the open-source Kenshi client. Tested on Meitou 0.59.2.
 
+[img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/if_4_found.jpg[/img]
+
+[b]For more details, pictures and help, visit [url=https://mods.sivert.io/item-finder]mods.sivert.io/item-finder[/url][/b]
+
+[hr][/hr]
+
+[h2]What it does[/h2]
+[list]
+[*][b]Finds everything you own.[/b] Containers, machines, your people, your pack animals, and what's lying on the ground nearby.
+[*][b]Typos are fine.[/b] "buildng mat" still finds building materials.
+[*][b]Takes you there.[/b] Click an item and the camera goes to it. Click again for the next place.
+[/list]
+
+[h2]How to start[/h2]
+Press [b]G[/b], or click [b]Find[/b] above the command dock in the bottom right. With more of my mods it's in the [b]Mods[/b] menu there.
+
+It needs the Meitou interface, not the classic one. It saves nothing, so you can remove it whenever you like.
+
+[hr][/hr]
+
+[h2]Works with[/h2]
+[list]
+[*][b]My other mods:[/b] all twelve work together. Each one works on its own too.
+[*][b]Fiefdom:[/b] works fine with it.
+[/list]
+Tested with Fiefdom 1.1.1. Does something clash with another mod? Tell me in a comment, and I'll look at it.
+
 [hr][/hr]
 
 [h2]Install[/h2]
 [olist]
 [*]Get [url=https://github.com/VlcekM/MeitouClient]Meitou[/url] if you don't have it. This mod does nothing in normal Kenshi.
-[*]Subscribe here.
-[*]Turn on [b]ItemFinder[/b] in the Meitou launcher's mod list.
-[*]Click [b]Main menu[/b] in the launcher and load your save from there. Don't use Continue the first time: it loads the mods your save was made with, so this one won't be on.
+[*]Subscribe here, and turn on [b]ItemFinder[/b] in the Meitou launcher's mod list.
+[*]Click [b]Main menu[/b] in the launcher and load your save from there. Don't use Continue the first time, or the mod won't be on.
 [/olist]
-[img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/launcher.jpg[/img]
+
+Still not working? Look at [url=https://mods.sivert.io/item-finder]the mod's page[/url], or leave a comment with your Meitou version and what you see.
 
 [hr][/hr]
-
-[h2]Features[/h2]
-[list]
-[*][b]Finds everything you own.[/b] Containers, machines, your people, your pack animals, and what's lying on the ground nearby.
-[*][b]Typos are fine.[/b] “buildng mat” still finds building materials.
-[*][b]Shows it in the world.[/b] Containers and machines get a yellow outline and a label with the amount.
-[*][b]Takes you there.[/b] Click an item and the camera goes to it. Click again for the next place.
-[/list]
-
-[hr][/hr]
-
-[h2]How to use it[/h2]
-[h3]1. Open the window[/h3]
-Press [b]G[/b], or click [b]Find[/b] above the Command Dock in the bottom right. If you have Work Manager too, both are in the [b]Mods[/b] menu there.
-[img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/if_1_menu.jpg[/img]
-
-[h3]2. Type a name[/h3]
-The list gets shorter as you type. The number after the name is how many you have.
-[img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/if_2_search.jpg[/img]
-
-[h3]3. Click to go there[/h3]
-The camera goes to the nearest place that has it. Click again for the next one, or pick a place yourself under [b]Where it is[/b].
-[img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/if_3_person.jpg[/img]
-
-[h3]4. Look for the outline[/h3]
-Whatever holds it is outlined in yellow, with the amount above it.
-[img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/if_4_found.jpg[/img]
-
-You can change the key in the game's controls.
-
-[hr][/hr]
-
-[h2]Good to know[/h2]
-[list]
-[*]It doesn't look in shops or in other people's things.
-[*]People and things on the ground get a label, but no outline.
-[*]The list updates about twice a second while the window is open. When it's closed, the mod does nothing.
-[*]It needs the Meitou interface, not the classic one.
-[*]It saves nothing, so you can remove it whenever you like.
-[/list]
-
-[hr][/hr]
-
-[h2]Something not working?[/h2]
-[list]
-[*]Check that the mod is on in the launcher, and that you started with [b]Main menu[/b], not Continue.
-[*]G does nothing? Something else may already use the key. Click [b]Find[/b] instead, or look in the [b]Mods[/b] menu.
-[*]Still stuck? Leave a comment with your Meitou version and what you see. A screenshot helps a lot. You can also [url=https://github.com/sivert-io/meitou-item-finder/issues]report it on GitHub[/url].
-[/list]
-
-[hr][/hr]
-
-[h2]My other mods[/h2]
-Each mod works on its own. [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187]See them all in one collection.[/url]
 
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187][img]https://raw.githubusercontent.com/sivert-io/meitou-work-manager/main/images/collection.jpg[/img][/url]
-
-[hr][/hr]
-
-Guide with pictures and clips: [url=https://mods.sivert.io/item-finder]mods.sivert.io/item-finder[/url]
-Source: [url=https://github.com/sivert-io/meitou-item-finder]github.com/sivert-io/meitou-item-finder[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187]All my mods in one collection[/url] - [url=https://github.com/sivert-io/meitou-item-finder]Source code[/url]
 Unofficial. The Meitou team didn't make it and doesn't endorse it.
