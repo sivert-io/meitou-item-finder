@@ -5,6 +5,7 @@ Press G and type a name. Every chest, machine and person that has the item light
 
 [img]https://raw.githubusercontent.com/sivert-io/meitou-item-finder/main/images/if_4_found.jpg[/img]
 
+[url=https://mods.sivert.io/item-finder][img]https://raw.githubusercontent.com/sivert-io/meitou-work-manager/main/images/guide.jpg[/img][/url]
 [b]For more details, pictures and help, visit [url=https://mods.sivert.io/item-finder]mods.sivert.io/item-finder[/url][/b]
 
 [hr][/hr]
