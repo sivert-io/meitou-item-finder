@@ -150,7 +150,7 @@ sealed class Finder(ModContext context) : IUiExtension
 
         MoveCamera(frame);
         Camera = frame.CameraTarget;
-        if (frame.Paused && Environment.TickCount64 - _asked > 1000) Ask();
+        if (Coop.Due(frame.Paused, _asked, 1000)) Ask();
         Refresh();
         if (Chosen is not { } chosen || frame.TitleOpen || frame.BuildModeActive)
         {

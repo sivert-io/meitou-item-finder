@@ -1,6 +1,6 @@
 {
   "id": "sivert.itemfinder",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "apiVersion": 9,
   "gameVersion": ">=0.39.0",
   "assemblies": ["ItemFinder.dll"],

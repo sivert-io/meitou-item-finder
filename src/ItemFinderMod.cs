@@ -12,7 +12,9 @@ public sealed class ItemFinderMod : IMod
     {
         Look.Warm();
         context.RegisterCommand("itemfinder.refresh", new RefreshCodec());
+        context.RegisterSnapshotExtra("itemfinder.view", new SharedCodec<ItemIndex>());
         context.AddSystem("itemfinder", build => new IndexSystem(build.Find<PopulationSystem>(), context.Folder), SystemAnchor.End);
+        context.AddFrame(frame => IndexSystem.Receive(frame.Snapshot));
         var finder = new Finder(context);
         context.AddUi(finder);
         context.AddFrame(finder.Frame);

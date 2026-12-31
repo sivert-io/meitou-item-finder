@@ -18,7 +18,7 @@ sealed class RefreshCodec : ICommandCodec<RefreshCommand>
 }
 
 // Lists what you own and where, only while the window is open. It reads the world and changes nothing, so nothing is saved either
-sealed class IndexSystem(PopulationSystem? population, string folder) : ITickSystem, IPausedCommandHandler, IWorldReady
+sealed class IndexSystem(PopulationSystem? population, string folder) : ITickSystem, IPausedCommandHandler, IWorldReady, ISnapshotSource
 {
     const long EveryMs = 500;       // real time, so game speed doesn't make it work harder
 
@@ -36,6 +36,11 @@ sealed class IndexSystem(PopulationSystem? population, string folder) : ITickSys
         public readonly List<Place> Places = [];
     }
 
+    object? ISnapshotSource.Publish(World world) => Coop<ItemIndex>.Send(Published);
+
+    // On a player's side of a shared game
+    internal static void Receive(WorldSnapshot snapshot) => Coop<ItemIndex>.Receive(snapshot, got => Published = got);
+
     public void Ready(World world, bool fromSave)
     {
         Published = ItemIndex.Empty;
@@ -45,16 +50,21 @@ sealed class IndexSystem(PopulationSystem? population, string folder) : ITickSys
     public void SlowWorld(World world)
     {
         Test(world);
-        if (!Wanted || Environment.TickCount64 < _next) return;
-        Make(world);
+        if (!Wanted && !Coop.Asked)
+        {
+            if (Coop.Server(world) && Published.Entries.Count > 0) Published = ItemIndex.Empty;     // nobody has the window open
+            return;
+        }
+        if (Environment.TickCount64 >= _next) Make(world);
     }
 
     public void Inputs(World world, IReadOnlyList<SimCommand> commands)
     {
         foreach (var command in commands)
-            if (command is RefreshCommand && Wanted)
+            if (command is RefreshCommand)
             {
-                Make(world);
+                Coop.Ask(world);
+                if (Wanted || Coop.Asked && Environment.TickCount64 >= _next) Make(world);
                 return;
             }
     }
