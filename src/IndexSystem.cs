@@ -17,8 +17,14 @@ sealed class RefreshCodec : ICommandCodec<RefreshCommand>
     public RefreshCommand Read(BinaryReader reader, long tick) => new() { Tick = tick };
 }
 
+// One simulation side for each clan
+sealed class IndexClans(Func<IndexSystem> make) : PerClan<ItemIndex>(make), IPausedCommandHandler
+{
+    protected override object Send(List<(int Clan, ItemIndex View)> all) => Coop<ItemIndex>.Send(all);
+}
+
 // Lists what you own and where, only while the window is open. It reads the world and changes nothing, so nothing is saved either
-sealed class IndexSystem(PopulationSystem? population, string folder) : ITickSystem, IPausedCommandHandler, IWorldReady, ISnapshotSource
+sealed class IndexSystem(PopulationSystem? population, string folder) : IClanBrain<ItemIndex>
 {
     const long EveryMs = 500;       // real time, so game speed doesn't make it work harder
 
@@ -36,10 +42,20 @@ sealed class IndexSystem(PopulationSystem? population, string folder) : ITickSys
         public readonly List<Place> Places = [];
     }
 
-    object? ISnapshotSource.Publish(World world) => Coop<ItemIndex>.Send(Published);
+    public ItemIndex Shown => Published;
+
+    object IClanBrain<ItemIndex>.Blank => ItemIndex.Empty;
+
+    object IClanBrain<ItemIndex>.Screen
+    {
+        get => Shown;
+        set => Put((ItemIndex)value);
+    }
 
     // On a player's side of a shared game
-    internal static void Receive(WorldSnapshot snapshot) => Coop<ItemIndex>.Receive(snapshot, got => Published = got);
+    internal static void Receive(WorldSnapshot snapshot) => Coop<ItemIndex>.Receive(snapshot, Put);
+
+    static void Put(ItemIndex got) => Published = got;
 
     public void Ready(World world, bool fromSave)
     {
@@ -72,7 +88,7 @@ sealed class IndexSystem(PopulationSystem? population, string folder) : ITickSys
     void Make(World world)
     {
         _items.Clear();
-        int player = world.Player.Faction, reading = 0;
+        int player = Clan.Faction, reading = 0;
 
         foreach (var machine in world.Machines.All)
         {
@@ -96,7 +112,7 @@ sealed class IndexSystem(PopulationSystem? population, string folder) : ITickSys
         var table = world.Characters;
         for (int slot = 0; slot < table.HighWater; slot++)
         {
-            if (table.Cold(slot) is not { IsPlayer: true, Inventory: { } carried } cold || cold.Faction != player) continue;
+            if (Clan.Ours(world, slot) is not { IsPlayer: true, Inventory: { } carried } cold || cold.Faction != player) continue;
             Add(carried, new Place(PlaceKind.Person, "", table.IdOf(slot), cold.Name, table.Next[slot].Position, 0), ++reading);
         }
 
